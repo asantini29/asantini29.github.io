@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.x'
 
-      # Content comes from myCV (talks, outreach, education, publications, color)
+      # Content comes from myCV (talks, outreach, education, software, publications, color)
       - name: Sync content from CV
         run: |
           pip install pyyaml

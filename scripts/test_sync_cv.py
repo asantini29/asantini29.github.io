@@ -136,6 +136,7 @@ class MainTest(unittest.TestCase):
         self.write_data("talks.yml", "# talks.yml\n- type: invited\n  event: E\n")
         self.write_data("outreach.yml", "- event: E\n")
         self.write_data("education.yml", "degrees: []\n")
+        self.write_data("software.yml", "- name: P\n  role: author\n  summary: S\n")
         (self.cv / "data" / "papers.yml").write_text(
             '- arxiv: "2507.06300"\n  selected: true\n'
         )
@@ -178,6 +179,7 @@ class MainTest(unittest.TestCase):
         self.assertEqual(body, "# talks.yml\n- type: invited\n  event: E\n")
         self.assertTrue((self.site / "_data" / "outreach.yml").exists())
         self.assertTrue((self.site / "_data" / "education.yml").exists())
+        self.assertIn("role: author", (self.site / "_data" / "software.yml").read_text())
         ref = (self.site / "assets" / "ref.bib").read_text()
         self.assertIn("selected = {true}", entry(ref, "Santini:2025iuj"))
         self.assertIn(
@@ -192,6 +194,19 @@ class MainTest(unittest.TestCase):
     def test_unknown_talk_type_fails(self):
         self.write_data("talks.yml", "- type: invted\n  event: E\n")
         self.assert_fails_writing_nothing("talks.yml", "invted")
+
+    def test_unknown_software_role_fails(self):
+        self.write_data("software.yml", "- name: P\n  role: autor\n  summary: S\n")
+        self.assert_fails_writing_nothing("software.yml", "autor")
+
+    def test_missing_software_file_fails(self):
+        (self.cv / "data" / "software.yml").unlink()
+        self.assert_fails_writing_nothing("software.yml")
+
+    def test_empty_software_file_is_fine(self):
+        self.write_data("software.yml", "# nothing yet\n")
+        code, _ = self.run_main("--inspire-url", self.inspire)
+        self.assertEqual(code, 0)
 
     def test_papers_not_a_list_fails(self):
         self.write_data("papers.yml", 'arxiv: "2507.06300"\n')

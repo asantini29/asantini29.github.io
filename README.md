@@ -1,7 +1,7 @@
 # Where this site's content comes from
 
-Talks, outreach, education, publications and the accent color are not edited
-here: they come from the [myCV](https://github.com/asantini29/myCV) repository,
+Talks, outreach, education, software, publications and the accent color are
+not edited here: they come from the [myCV](https://github.com/asantini29/myCV) repository,
 so the CV and the website never drift apart.
 
 | Site | Source |
@@ -9,6 +9,7 @@ so the CV and the website never drift apart.
 | Talks page | `myCV/data/talks.yml` |
 | Outreach page | `myCV/data/outreach.yml` |
 | Education (About page, home sidebar) | `myCV/data/education.yml` |
+| Software page | `myCV/data/software.yml` |
 | Publications | INSPIRE (`author:Alessandro.Santini.2`), plus `myCV/data/papers.yml` for featured papers and code/slides links |
 | Accent color | `\mycolor` in `myCV/personalinfo.tex` |
 | CV button | the PDF myCV publishes at https://asantini29.github.io/myCV/resume_cv.pdf |
@@ -496,7 +497,7 @@ Each page in `_pages/` is a Markdown file. Edit the content directly:
 - `about.md` — optional sections (grants, awards, sponsors) driven by `_data/`
 - `team.md` — the openings note and administrative contact
 
-Talks, teaching, and software are lists in `_data/` (see below); their pages need no editing. On this site talks, outreach and education come from myCV (see the top of this README).
+Talks, teaching, and software are lists in `_data/` (see below); their pages need no editing. On this site talks, outreach, education and software come from myCV (see the top of this README).
 
 To remove a page from the navbar, comment it out in `_config.yml`:
 
@@ -558,7 +559,7 @@ The config file is organized into 5 numbered steps:
 | `_data/outreach.yml` | Public outreach (generated from `myCV/data/outreach.yml`; don't edit) |
 | `_data/education.yml` | Degrees for the About page and sidebar (generated from `myCV/data/education.yml`; don't edit) |
 | `_data/teaching.yml` | Courses |
-| `_data/software.yml` | Software projects |
+| `_data/software.yml` | Software, grouped by role (generated from `myCV/data/software.yml`; don't edit) |
 
 Each file has inline comments explaining every field. Entries marked `# EXAMPLE` should be replaced or deleted.
 
